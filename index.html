@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Expense Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 400px; margin: auto; }
+        input, button { display: block; width: 100%; margin: 10px 0; padding: 10px; }
+        .balance { font-size: 1.2em; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Simple Expense Tracker</h1>
+        <label for="income">Add Income:</label>
+        <input type="number" id="income" placeholder="Enter income amount">
+        <button onclick="addIncome()">Add Income</button>
+
+        <label for="expense">Add Expense:</label>
+        <input type="number" id="expense" placeholder="Enter expense amount">
+        <button onclick="addExpense()">Add Expense</button>
+
+        <div class="balance">Current Balance: $<span id="balance">0.00</span></div>
+        <button onclick="checkBalance()">Check Balance</button>
+    </div>
+
+    <script>
+        let balance = 0.0;
+
+        function addIncome() {
+            const income = parseFloat(document.getElementById('income').value);
+            if (!isNaN(income) && income > 0) {
+                balance += income;
+                updateBalance();
+                document.getElementById('income').value = '';
+            } else {
+                alert('Please enter a valid positive income amount.');
+            }
+        }
+
+        function addExpense() {
+            const expense = parseFloat(document.getElementById('expense').value);
+            if (!isNaN(expense) && expense > 0) {
+                balance -= expense;
+                updateBalance();
+                document.getElementById('expense').value = '';
+            } else {
+                alert('Please enter a valid positive expense amount.');
+            }
+        }
+
+        function checkBalance() {
+            alert('Your current balance is: $' + balance.toFixed(2));
+        }
+
+        function updateBalance() {
+            document.getElementById('balance').textContent = balance.toFixed(2);
+        }
+    </script>
+</body>
+</html>
